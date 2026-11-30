@@ -138,20 +138,6 @@ Also verify in **Colab Enterprise → Runtimes** and **Dataproc → Interactive 
 
 ---
 
-## Screenshot Capture Checklist (For `docs/BLOG_POST.md`)
-
-When publishing your blog post, replace the six `[Screenshot: ...]` callouts in `docs/BLOG_POST.md` with your live GCP Console captures saved under `docs/images/`:
-
-| # | Filename to Save | Console Screen to Capture |
-|---|---|---|
-| 1 | `docs/images/ss_01_data_canvas_dag.png` | BigQuery Data Canvas DAG showing `customers` ⋈ `orders` + regional churn bar chart |
-| 2 | `docs/images/ss_02_dsa_plan_and_eda.png` | Colab Enterprise split view: Gemini DSA side panel (Gemini 3.0 Flash) showing auto-generated plan + 3-panel EDA plot |
-| 3 | `docs/images/ss_03_bigframes_pipeline.png` | BigQuery DataFrames 2.0 `XGBClassifier` cell output + compiled BigQuery Job History |
-| 4 | `docs/images/ss_04_bqml_explain_and_arima.png` | `ML.GLOBAL_EXPLAIN` feature attribution bar chart & 30-day `ARIMA_PLUS` regional forecast plot |
-| 5 | `docs/images/ss_05_spark4_segmentation.png` | Managed Service for Apache Spark 4.0 `DataprocSparkSession` PCA + KMeans cohort table |
-| 6 | `docs/images/ss_06_semantic_gap_chat.png` | Gemini DSA response to Prompt 6 flagging unknown `cust_tier_cd` / `rev_adj_flg` / refund policy |
-
----
 
 ## Troubleshooting
 
