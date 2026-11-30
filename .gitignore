@@ -1,0 +1,28 @@
+# Environment & secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.json
+!notebooks/*.ipynb
+!data/schemas/*.json
+credentials/
+secrets/
+
+# Generated bulk synthetic CSVs (regenerated via data/generate_auraretail_data.py)
+# Keep data/sample_marketing_campaigns.csv tracked for direct DSA CSV upload!
+data/generated/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS & IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp

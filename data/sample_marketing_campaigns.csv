@@ -1,0 +1,7 @@
+campaign_id,campaign_name,channel,start_date,end_date,discount_pct,spend_usd,target_tier_cd
+CMP-001,Spring_VIP_Winback,Email,2026-03-01,2026-04-15,15.0,48000.0,1
+CMP-002,App_Push_Flash20,Mobile_Push,2026-04-10,2026-05-05,20.0,62000.0,2
+CMP-003,Summer_Loyalty_Boost,Omnichannel,2026-06-01,2026-07-31,10.0,95000.0,1
+CMP-004,BackToSchool_Bundle,Paid_Social,2026-08-01,2026-09-15,12.5,74000.0,3
+CMP-005,Q4_Early_Retention,Email,2026-09-20,2026-10-30,18.0,81000.0,2
+CMP-006,Dormant_Cart_Rescue,SMS,2026-07-15,2026-10-25,25.0,39000.0,3
