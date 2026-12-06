@@ -94,6 +94,20 @@ python3 tests/validate_project.py
 
 ---
 
+
+---
+
+## Interactive Guided Lab (Antigravity / Agent Skill)
+
+Instead of reading a static codelab, this repository ships with an **interactive Agent Skill** at [`.agents/skills/auraretail-dsa-lab/SKILL.md`](.agents/skills/auraretail-dsa-lab/SKILL.md).
+
+1. Clone this repository and open it in **Antigravity** (or Claude Code / Cursor / Codex).
+2. Type:
+   > **`Start the lab`** *(or: "Walk me through Project 1 interactively")*
+3. The agent will brief you on what you'll learn and build, ask your preferences (Co-pilot vs. Self-Paced), and guide you stage-by-stage with Yes/No confirmations, live verification checks, and built-in troubleshooting.
+
+> **Ready to use this on your own GCP project?** Install the decoupled **Tier 2 utility skill** [`gcp-bq-ds-workflow`](https://github.com/AbiramiSukumaran/gcp-agentic-data-skills/tree/main/skills/gcp-bq-ds-workflow) in any repository (`npx skills add AbiramiSukumaran/gcp-agentic-data-skills --skill gcp-bq-ds-workflow`).
+
 ## Read the Full Technical Blog
 See **[`docs/BLOG_POST.md`](docs/BLOG_POST.md)** for the complete technical deep dive grounded in official Google Cloud documentation.
 
