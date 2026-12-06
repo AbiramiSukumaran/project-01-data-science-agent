@@ -77,8 +77,18 @@ Expected output (with default `--customers 5000 --seed 42`):
 
 ## Step 4 — 10:30 AM: Launch Colab Enterprise Notebook & Data Science Agent
 
-1. In **BigQuery Studio**, expand your project → **Notebooks** → click **Upload** (or **New notebook → Empty notebook** and upload `notebooks/01_day_in_the_life_dsa_walkthrough.ipynb`).
-2. Confirm your code region matches your supported region (`us-central1`) via **Files → Switch code region** if needed.
+1. In **BigQuery Studio**, expand your project → **Notebooks** → click **`⋮` (View actions) → Upload notebook** and select `notebooks/01_day_in_the_life_dsa_walkthrough.ipynb` (do *not* upload `.ipynb` into the runtime's `/content/` Files pane).
+2. Confirm your code region matches your supported region (`us-central1`) via **Files → Switch code region** if needed, then click **Connect** (BigQuery Studio automatically provisions a standard **Default runtime** — no custom Colab Enterprise runtime template is required).
+   - *Optional (only if your org policy disables default runtimes or prompts for a template):* Create a clean standard template explicitly instead of reusing unrelated project templates:
+     ```bash
+     source .env
+     gcloud colab runtime-templates create \
+       --runtime-template-id="auraretail-default-template" \
+       --display-name="AuraRetail Default Runtime" \
+       --region="${REGION}" \
+       --machine-type="e2-standard-4" \
+       --project="${PROJECT_ID}"
+     ```
 3. Click the **Toggle Gemini in Colab** sparkle icon in the toolbar (click **Move to panel** to dock it cleanly on the right).
 4. Verify the model selector shows **Gemini 3.0 Flash** (default).
 5. Open **Custom Instructions** in Gemini settings and paste the text from `config/custom_instructions.md`.
@@ -138,6 +148,20 @@ Also verify in **Colab Enterprise → Runtimes** and **Dataproc → Interactive 
 
 ---
 
+## Screenshot Capture Checklist (For `docs/BLOG_POST.md`)
+
+When publishing your blog post, replace the six `[Screenshot: ...]` callouts in `docs/BLOG_POST.md` with your live GCP Console captures saved under `docs/images/`:
+
+| # | Filename to Save | Console Screen to Capture |
+|---|---|---|
+| 1 | `docs/images/ss_01_data_canvas_dag.png` | BigQuery Data Canvas DAG showing `customers` ⋈ `orders` + regional churn bar chart |
+| 2 | `docs/images/ss_02_dsa_plan_and_eda.png` | Colab Enterprise split view: Gemini DSA side panel (Gemini 3.0 Flash) showing auto-generated plan + 3-panel EDA plot |
+| 3 | `docs/images/ss_03_bigframes_pipeline.png` | BigQuery DataFrames 2.0 `XGBClassifier` cell output + compiled BigQuery Job History |
+| 4 | `docs/images/ss_04_bqml_explain_and_arima.png` | `ML.GLOBAL_EXPLAIN` feature attribution bar chart & 30-day `ARIMA_PLUS` regional forecast plot |
+| 5 | `docs/images/ss_05_spark4_segmentation.png` | Managed Service for Apache Spark 4.0 `DataprocSparkSession` PCA + KMeans cohort table |
+| 6 | `docs/images/ss_06_semantic_gap_chat.png` | Gemini DSA response to Prompt 6 flagging unknown `cust_tier_cd` / `rev_adj_flg` / refund policy |
+
+---
 
 ## Troubleshooting
 
@@ -148,3 +172,4 @@ Also verify in **Colab Enterprise → Runtimes** and **Dataproc → Interactive 
 | `BigFrames` raises response size error on `.to_pandas()` | BigQuery DataFrames 2.0 defaults `allow_large_results = False` | Aggregate before `.to_pandas()` or pass `.to_pandas(allow_large_results=True)` |
 | Spark Connect fails with `PERMISSION_DENIED` | Missing `roles/dataproc.editor` or `iam.serviceAccounts.actAs` | Re-run `./infra/01_enable_apis_and_iam.sh` and check default compute/Dataproc service account |
 | `PySpark` code uses `SparkContext` and errors | Spark Connect does not support legacy RDD/`SparkContext` APIs | Add Custom Instructions or prompt DSA to use DataFrame APIs only |
+| Colab Enterprise prompts for a runtime template or fails to create a default runtime | Fresh projects have no custom templates, or org policy disables auto-default runtimes | Click **Connect** for the default runtime in BigQuery Studio, or run `gcloud colab runtime-templates create --runtime-template-id="auraretail-default-template" --display-name="AuraRetail Default Runtime" --region="${REGION}" --machine-type="e2-standard-4" --project="${PROJECT_ID}"` |
