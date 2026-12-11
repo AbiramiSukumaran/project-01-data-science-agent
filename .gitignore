@@ -21,6 +21,13 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# Local scratch reports & screenshots (keep curated Before/After report tracked)
+reports/*
+!reports/semantic_guard_before_after_report.md
+
+# Local blog draft (kept locally; excluded from upstream PR)
+docs/BLOG_POST.md
+
 # OS & IDE
 .DS_Store
 .idea/
