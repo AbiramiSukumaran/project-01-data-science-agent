@@ -62,7 +62,7 @@ sed -e "s/{{PROJECT_ID}}/${PROJECT_ID}/g" -e "s/{{BQ_DATASET}}/${BQ_DATASET}/g" 
 
 echo "==> Dataset ready! Verify row counts:"
 bq --project_id="${PROJECT_ID}" query --use_legacy_sql=false "
-SELECT 'customers' AS tbl, COUNT(*) AS rows FROM \`${PROJECT_ID}.${BQ_DATASET}.customers\`
+SELECT 'customers' AS tbl, COUNT(*) AS row_count FROM \`${PROJECT_ID}.${BQ_DATASET}.customers\`
 UNION ALL SELECT 'orders', COUNT(*) FROM \`${PROJECT_ID}.${BQ_DATASET}.orders\`
 UNION ALL SELECT 'support_tickets', COUNT(*) FROM \`${PROJECT_ID}.${BQ_DATASET}.support_tickets\`
 UNION ALL SELECT 'web_events', COUNT(*) FROM \`${PROJECT_ID}.${BQ_DATASET}.web_events\`
