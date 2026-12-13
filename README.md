@@ -94,9 +94,6 @@ python3 tests/validate_project.py
 
 ---
 
-
----
-
 ## Interactive Guided Lab (Antigravity / Agent Skill)
 
 Instead of reading a static codelab, this repository ships with an **interactive Agent Skill** at [`.agents/skills/auraretail-dsa-lab/SKILL.md`](.agents/skills/auraretail-dsa-lab/SKILL.md).
@@ -106,7 +103,29 @@ Instead of reading a static codelab, this repository ships with an **interactive
    > **`Start the lab`** *(or: "Walk me through Project 1 interactively")*
 3. The agent will brief you on what you'll learn and build, ask your preferences (Co-pilot vs. Self-Paced), and guide you stage-by-stage with Yes/No confirmations, live verification checks, and built-in troubleshooting.
 
-> **Ready to use this on your own GCP project?** Install the decoupled **Tier 2 utility skill** [`gcp-bq-ds-workflow`](https://github.com/AbiramiSukumaran/gcp-agentic-data-skills/tree/main/skills/gcp-bq-ds-workflow) in any repository (`npx skills add AbiramiSukumaran/gcp-agentic-data-skills --skill gcp-bq-ds-workflow`).
+> **Ready to use this on your own GCP project?** Install the decoupled **Tier 2 utility skill** [`gcp-bq-ds-workflow`](https://github.com) in any repository (`npx skills add AbiramiSukumaran/gcp-agentic-data-skills --skill gcp-bq-ds-workflow`).
+
+---
+
+## Troubleshooting & Setup FAQ
+
+### 1. `PERMISSION_DENIED (403): Agent Platform API has not been used in project ...`
+- **Cause:** Newly provisioned event projects have the Vertex AI API disabled by default, or the project is not yet linked to your active event billing account.
+- **Fix:** Confirm your event credits are linked under **Billing -> Account management** in the Google Cloud Console, then enable the Vertex AI API from Cloud Shell:
+  ```bash
+  gcloud services enable `https://googleapis.com` --project=<YOUR_PROJECT_ID>
+  ```
+  Wait 1–2 minutes for propagation before retrying your agent prompt.
+
+### 2. `Error Resource exhausted` (HTTP 429) or Hanging Agent Loops in Antigravity
+- **Cause:** Preview or heavy reasoning models (such as `Carbon`, `Neon`, or `Hydrogen`) have stricter per-minute token quotas on shared event projects, which can exhaust during multi-step setup checks.
+- **Fix:** Switch the active model in Antigravity to a production **Flash** model for multi-step setup and execution loops, or run `./infra/01_enable_apis_and_iam.sh` and `./infra/02_load_bigquery_dataset.sh` directly from Cloud Shell Terminal.
+
+### 3. `TypeError: XGBClassifier.__init__() got an unexpected keyword argument 'auto_class_weights'`
+- **Cause:** In `bigframes.ml.ensemble.XGBClassifier`, `auto_class_weights=True` is not supported as an initialization parameter (unlike native BigQuery ML SQL, which supports `AUTO_CLASS_WEIGHTS = TRUE`).
+- **Fix:** Remove `auto_class_weights=True` from the `XGBClassifier(...)` initialization block in Stage 5 and fit the pipeline directly with `.fit(X_train, y_train)`.
+
+---
 
 ## Read the Full Technical Blog
 See **[`docs/BLOG_POST.md`](docs/BLOG_POST.md)** for the complete technical deep dive grounded in official Google Cloud documentation.
