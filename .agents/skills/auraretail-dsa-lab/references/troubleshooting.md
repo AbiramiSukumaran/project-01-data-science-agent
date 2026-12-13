@@ -33,3 +33,6 @@ Read this reference only when a learner hits an error during the lab.
        --machine-type="e2-standard-4" \
        --project="${PROJECT_ID}"
      ```
+9. **`gcloud` or `bq` command not found (running locally without Google Cloud SDK):**
+   - Cause: The `infra/*.sh` setup scripts require `gcloud` and `bq` CLIs, which are not installed by default on local machines (especially Windows).
+   - Fix: Run the lab in **Google Cloud Shell** (`https://console.cloud.google.com`), where `gcloud`, `bq`, and `python3` are pre-installed, or install the Google Cloud CLI locally and run `gcloud auth login`.
