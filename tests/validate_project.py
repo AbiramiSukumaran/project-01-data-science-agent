@@ -91,11 +91,12 @@ def check_shell_scripts() -> None:
 
 def check_sql_files() -> None:
     sql_files = sorted((ROOT / "sql").glob("*.sql"))
-    assert len(sql_files) == 3, "Expected 3 SQL scripts"
+    assert len(sql_files) == 4, "Expected 4 SQL scripts"
     expected_tokens = {
         "01_create_analytics_views.sql": ["v_customer_churn_features", "v_daily_region_revenue"],
         "02_bqml_churn_model.sql": ["BOOSTED_TREE_CLASSIFIER", "ENABLE_GLOBAL_EXPLAIN", "ML.EXPLAIN_PREDICT"],
         "03_bqml_revenue_forecast.sql": ["ARIMA_PLUS", "ML.FORECAST", "ML.EXPLAIN_FORECAST"],
+        "04_column_descriptions.sql": ["cust_tier_cd", "chnl_src_id", "rev_adj_flg", "net_amount_usd"],
     }
     for sf in sql_files:
         text = sf.read_text(encoding="utf-8")
