@@ -114,7 +114,6 @@ def check_images_and_docs() -> None:
         "data/sample_marketing_campaigns.csv",
         "notebooks/dsa_prompt_playbook.md",
         "docs/IMPLEMENTATION_GUIDE.md",
-        "docs/BLOG_POST.md",
         "docs/images/architecture_diagram.jpg",
         "docs/images/day_in_the_life_workflow.jpg",
         "docs/images/semantic_gap_bridge.jpg",

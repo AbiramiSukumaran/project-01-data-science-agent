@@ -60,7 +60,10 @@ SELECT
   cust_tier_cd,
   net_lifetime_spend_usd,
   predicted_churned,
-  probability,
+  CASE
+    WHEN predicted_churned = 1 THEN probability
+    ELSE 1.0 - probability
+  END AS churn_probability,
   top_feature_attributions
 FROM ML.EXPLAIN_PREDICT(
   MODEL `{{PROJECT_ID}}.{{BQ_DATASET}}.churn_boosted_tree_v1`,
@@ -72,4 +75,4 @@ FROM ML.EXPLAIN_PREDICT(
   ),
   STRUCT(3 AS top_k_features)
 )
-ORDER BY probability DESC;
+ORDER BY churn_probability DESC;
