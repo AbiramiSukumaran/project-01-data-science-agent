@@ -45,7 +45,7 @@ Perform a comprehensive Exploratory Data Analysis on @customers, @orders, and @s
 **Keyword Trigger:** `"BigQuery DataFrames"` / `"BigFrames"`
 
 ```text
-Using BigQuery DataFrames (BigFrames), load YOUR_PROJECT_ID:auraretail_ds.v_customer_churn_features without downloading the full dataset into local pandas memory.
+Using BigQuery DataFrames (BigFrames), load YOUR_PROJECT_ID.auraretail_ds.v_customer_churn_features without downloading the full dataset into local pandas memory.
 1. Keep BigQuery DataFrames 2.0's allow_large_results = False setting for cost efficiency.
 2. Engineer two server-side ratio features: tickets_per_order and cart_to_checkout_ratio.
 3. Build a bigframes.ml Pipeline with ColumnTransformer (StandardScaler for numeric features, OneHotEncoder for categorical features) and XGBClassifier with auto_class_weights=True.
